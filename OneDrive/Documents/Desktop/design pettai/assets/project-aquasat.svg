@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="asGlow1" cx="62%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#7D39EB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0C0C12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="areaTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C6FF33" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#C6FF33" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lapShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="600" fill="#0B0C12"/>
+  <rect width="960" height="600" fill="url(#asGlow1)"/>
+
+  <!-- Angled dark laptop display -->
+  <g transform="translate(88, 72)" filter="url(#lapShadow)">
+    <!-- Screen chassis -->
+    <rect x="0" y="0" width="784" height="440" rx="22" fill="#1F202D" stroke="#3F4258" stroke-width="2"/>
+    <rect x="14" y="14" width="756" height="412" rx="14" fill="#0D0E16"/>
+    <!-- Camera dot -->
+    <circle cx="392" cy="7" r="2.2" fill="#4B4F69"/>
+
+    <!-- Sidebar -->
+    <rect x="14" y="14" width="146" height="412" rx="14" fill="#12131D"/>
+    <rect x="140" y="14" width="20" height="412" fill="#12131D"/>
+    <line x1="160" y1="14" x2="160" y2="426" stroke="#252738"/>
+
+    <!-- App Logo -->
+    <circle cx="40" cy="46" r="10" fill="#C6FF33"/>
+    <circle cx="40" cy="46" r="4" fill="#0D0E16"/>
+    <text x="58" y="51" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="14" font-weight="700">Aquasat</text>
+
+    <g font-family="Inter, sans-serif" font-size="11" font-weight="500">
+      <rect x="28" y="78" width="118" height="30" rx="8" fill="#2B1454"/>
+      <text x="42" y="97" fill="#C6FF33" font-weight="600">Satellite View</text>
+      <text x="42" y="132" fill="#A1A1B5">Pond Health</text>
+      <text x="42" y="164" fill="#A1A1B5">Water Quality</text>
+      <text x="42" y="196" fill="#A1A1B5">Risk Alerts</text>
+      <text x="42" y="228" fill="#A1A1B5">Reports</text>
+    </g>
+
+    <!-- Header bar -->
+    <text x="184" y="50" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="18" font-weight="700">Coastal Sector B — Telemetry</text>
+    <rect x="642" y="30" width="108" height="28" rx="14" fill="#1B2E1A" stroke="#4ADE80" stroke-opacity="0.5"/>
+    <circle cx="658" cy="44" r="4" fill="#4ADE80"/>
+    <text x="668" y="48" fill="#4ADE80" font-family="Inter, sans-serif" font-size="11" font-weight="600">Live Sync</text>
+
+    <!-- KPI Cards -->
+    <g transform="translate(184, 72)">
+      <rect x="0" y="0" width="180" height="78" rx="12" fill="#141622" stroke="#26283B"/>
+      <text x="14" y="24" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">MONITORED PONDS</text>
+      <text x="14" y="56" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="24" font-weight="700">1,248</text>
+      <text x="116" y="56" fill="#C6FF33" font-family="Inter, sans-serif" font-size="11" font-weight="600">+14%</text>
+
+      <rect x="194" y="0" width="180" height="78" rx="12" fill="#141622" stroke="#26283B"/>
+      <text x="208" y="24" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">DISSOLVED OXYGEN</text>
+      <text x="208" y="56" fill="#C6FF33" font-family="Poppins, sans-serif" font-size="24" font-weight="700">6.8 mg/L</text>
+
+      <rect x="388" y="0" width="178" height="78" rx="12" fill="#141622" stroke="#26283B"/>
+      <text x="402" y="24" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">WATER pH INDEX</text>
+      <text x="402" y="56" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="24" font-weight="700">7.4 Optimal</text>
+    </g>
+
+    <!-- Satellite Pond Heatmap Grid -->
+    <g transform="translate(184, 168)">
+      <rect x="0" y="0" width="320" height="236" rx="14" fill="#141622" stroke="#26283B"/>
+      <text x="16" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Satellite Spectral Index</text>
+      <!-- 4x3 ponds -->
+      <g transform="translate(18, 44)">
+        <rect x="0" y="0" width="66" height="52" rx="8" fill="#0F766E" opacity="0.9"/>
+        <rect x="74" y="0" width="66" height="52" rx="8" fill="#15803D" opacity="0.9"/>
+        <rect x="148" y="0" width="66" height="52" rx="8" fill="#65A30D" opacity="0.88"/>
+        <rect x="222" y="0" width="66" height="52" rx="8" fill="#0D9488" opacity="0.85"/>
+
+        <rect x="0" y="60" width="66" height="52" rx="8" fill="#166534" opacity="0.9"/>
+        <rect x="74" y="60" width="66" height="52" rx="8" fill="#C6FF33" opacity="0.82"/>
+        <rect x="148" y="60" width="66" height="52" rx="8" fill="#0F766E" opacity="0.9"/>
+        <rect x="222" y="60" width="66" height="52" rx="8" fill="#7D39EB" opacity="0.85"/>
+
+        <rect x="0" y="120" width="66" height="52" rx="8" fill="#0D9488" opacity="0.8"/>
+        <rect x="74" y="120" width="66" height="52" rx="8" fill="#15803D" opacity="0.92"/>
+        <rect x="148" y="120" width="66" height="52" rx="8" fill="#0F766E" opacity="0.85"/>
+        <rect x="222" y="120" width="66" height="52" rx="8" fill="#65A30D" opacity="0.9"/>
+
+        <rect x="74" y="60" width="66" height="52" rx="8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="107" y="90" text-anchor="middle" fill="#0A0A0E" font-family="Inter, sans-serif" font-size="10" font-weight="700">P-06</text>
+      </g>
+    </g>
+
+    <!-- Right trend chart -->
+    <g transform="translate(520, 168)">
+      <rect x="0" y="0" width="230" height="236" rx="14" fill="#141622" stroke="#26283B"/>
+      <text x="16" y="28" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="12" font-weight="600">Water Quality Trend</text>
+      <path d="M18 175 L56 152 L94 162 L132 120 L170 132 L212 90 L212 198 L18 198 Z" fill="url(#areaTeal)"/>
+      <path d="M18 175 L56 152 L94 162 L132 120 L170 132 L212 90" fill="none" stroke="#C6FF33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 182 L56 168 L94 150 L132 146 L170 124 L212 132" fill="none" stroke="#7D39EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="212" cy="90" r="5" fill="#C6FF33"/>
+      <text x="18" y="218" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">06:00</text>
+      <text x="104" y="218" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">12:00</text>
+      <text x="184" y="218" fill="#A1A1B5" font-family="Inter, sans-serif" font-size="10">18:00</text>
+    </g>
+
+    <!-- Base hinge lip -->
+    <path d="M-26 440 H810 L790 456 H-6 Z" fill="#2A2C3B"/>
+    <rect x="330" y="440" width="124" height="6" rx="3" fill="#181924"/>
+  </g>
+</svg>

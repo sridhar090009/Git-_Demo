@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Pettai — Creative Digital Agency</title>
+  <meta name="description" content="We transform creative ideas into meaningful digital experiences through UI/UX design, product development, web solutions and strategic digital marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Navigation Bar
+       ============================================================ -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Design Pettai Home">
+        <img class="brand-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn--primary btn--sm header-cta">Let's Talk</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="mobile-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="mobile-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-nav-link is-active" data-section="home">Home</a>
+        <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+        <a href="#services" class="mobile-nav-link" data-section="services">Services</a>
+        <a href="#portfolio" class="mobile-nav-link" data-section="portfolio">Portfolio</a>
+        <a href="#process" class="mobile-nav-link" data-section="process">Process</a>
+        <a href="#faq" class="mobile-nav-link" data-section="faq">FAQ</a>
+        <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+        <a href="#contact" class="btn btn--primary mobile-nav-cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         Hero Section
+         ============================================================ -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Creative Digital Agency</span>
+
+          <h1 class="display-lg">
+            Designing <span class="text-lime">Digital Experiences.</span> Building Tomorrow's Innovations.
+          </h1>
+
+          <p class="body-lg hero-desc">
+            We transform creative ideas into meaningful digital experiences through innovative UI/UX design, product development, web solutions and strategic digital marketing.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn--primary">
+              <span>Explore Our Work</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">Start a Project</a>
+          </div>
+
+          <p class="hero-note">
+            <span class="hero-note-dot" aria-hidden="true"></span>
+            <span>Creative Thinking. Smart Technology. Meaningful Results.</span>
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img class="hero-image" src="./assets/hero-sculpture.svg" alt="Avant-garde obsidian black, electric violet and neon lime 3D digital art sculpture" />
+
+            <div class="hero-pill">
+              <div class="avatar-stack" aria-hidden="true">
+                <img src="./assets/avatar-ananya.svg" alt="" />
+                <img src="./assets/avatar-daniel.svg" alt="" />
+                <img src="./assets/avatar-rajesh.svg" alt="" />
+              </div>
+              <div>
+                <div class="hero-pill-title tabular-nums">50+ Projects</div>
+                <div class="hero-pill-sub">30+ Happy Clients</div>
+              </div>
+            </div>
+
+            <div class="hero-badge-bottom">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Booking Q1 2027 Sprints</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Statistics Strip
+         ============================================================ -->
+    <section aria-label="Agency Metrics" class="stats-strip">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <span class="stat-value tabular-nums" data-count="50" data-suffix="+">50+</span>
+          <span class="stat-label">Creative Projects</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value tabular-nums" data-count="30" data-suffix="+">30+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value tabular-nums" data-count="10" data-suffix="+">10+</span>
+          <span class="stat-label">Digital Solutions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value stat-value--accent tabular-nums" data-count="100" data-suffix="%">100%</span>
+          <span class="stat-label">Creative Commitment</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         About Section (Editorial 1 + 3 Asymmetric Layout)
+         ============================================================ -->
+    <section id="about" class="section">
+      <div class="container about-grid reveal">
+        <div class="about-intro">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="headline-lg">Creativity Meets Technology.</h2>
+          <p class="body-md">
+            We are a forward-thinking digital agency focused on creating innovative solutions that make a difference. Our team brings together designers, developers and creative thinkers to deliver meaningful digital experiences.
+          </p>
+          <button type="button" id="open-story-btn" class="btn btn--ghost">
+            <span>Discover Our Story</span>
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="about-cards">
+          <article class="studio-card">
+            <img src="./assets/studio-team.svg" alt="Modern dark architectural design studio with tablet wireframe workspace" />
+            <div class="studio-card-caption">
+              <div class="studio-card-kicker">Our Studio</div>
+              <p class="studio-card-text">Designers &amp; Engineers</p>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-card--violet">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="pillar-kicker">Our Mission</div>
+              <p>To empower businesses through creative design, advanced technology and effective digital strategies that deliver meaningful results.</p>
+            </div>
+          </article>
+
+          <article class="pillar-card pillar-card--dark">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="pillar-kicker">Our Vision</div>
+              <p class="body-sm">To become a trusted digital innovation partner by creating impactful products and exceptional digital experiences.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Services Section
+         ============================================================ -->
+    <section id="services" class="section section--alt">
+      <div class="container services-grid reveal">
+        <div class="services-feature">
+          <div class="services-feature-copy">
+            <span class="eyebrow eyebrow--on-violet">What We Do</span>
+            <h2 class="headline-lg">Complete Digital Solutions for Modern Businesses.</h2>
+            <p>We combine creativity, strategy and technology to build digital solutions that help businesses grow. Select any service to view deliverables and timelines.</p>
+          </div>
+
+          <div class="services-art-frame">
+            <img src="./assets/services-art.svg" alt="Geometric black, electric violet and neon lime 3D studio sculpture" />
+          </div>
+        </div>
+
+        <div id="services-list" class="services-list" aria-label="Agency Services">
+          <!-- Populated dynamically from data.js for interactive modal inspection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         High-Contrast Electric Lime CTA Banner
+         ============================================================ -->
+    <section class="cta-section">
+      <div class="container reveal">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 class="headline-lg">Have an Idea? Let's Build Something Amazing.</h2>
+            <p>Whether you are launching a startup, developing a digital product or improving your online presence, we are ready to bring your vision to life.</p>
+            <a href="#contact" class="btn btn--dark">
+              <span>Start Your Project</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="cta-visual">
+            <img src="./assets/cta-botanical.svg" alt="Luminous 3D botanical light sculpture" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Portfolio Section
+         ============================================================ -->
+    <section id="portfolio" class="section">
+      <div class="container reveal">
+        <div class="portfolio-header">
+          <div class="portfolio-heading">
+            <span class="eyebrow">Our Work</span>
+            <h2 class="headline-lg">Turning Creative Ideas Into Digital Reality.</h2>
+          </div>
+
+          <div id="portfolio-filters" class="filter-group" role="group" aria-label="Filter projects by category">
+            <!-- Populated dynamically with counts from data.js -->
+          </div>
+        </div>
+
+        <div id="portfolio-grid" class="portfolio-grid">
+          <!-- Populated dynamically from data.js -->
+        </div>
+
+        <div id="portfolio-empty" class="portfolio-empty" hidden>
+          <p>No projects match this category right now.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Our Process: How We Work
+         ============================================================ -->
+    <section id="process" class="section section--alt section--bordered-top">
+      <div class="container reveal">
+        <div class="process-banner">
+          <div>
+            <span class="eyebrow eyebrow--on-violet">Our Process</span>
+            <h2 class="headline-lg" style="margin-top: 8px;">How We Work.</h2>
+          </div>
+          <p>Every engagement starts with deep discovery and collaborative workshops, moving through high-craft UI/UX design, scalable engineering, and measurable launch support. Click any stage to inspect deliverables.</p>
+        </div>
+
+        <div id="process-grid" class="process-grid" role="tablist" aria-label="Process stages">
+          <!-- Populated dynamically from data.js -->
+        </div>
+
+        <div id="process-detail" class="process-detail" role="tabpanel" aria-live="polite">
+          <!-- Populated dynamically when a stage is selected -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Why Choose Us & Testimonials
+         ============================================================ -->
+    <section class="section section--alt">
+      <div class="container reveal">
+        <div class="why-block">
+          <h2 class="headline-lg">Why Businesses Choose Design Pettai.</h2>
+          <div class="why-grid">
+            <article class="why-card">
+              <span class="process-num tabular-nums">01</span>
+              <h3>User-Centred Approach</h3>
+              <p class="body-sm">We prioritize user needs to create meaningful and intuitive experiences.</p>
+            </article>
+            <article class="why-card">
+              <span class="process-num tabular-nums">02</span>
+              <h3>Creative Innovation</h3>
+              <p class="body-sm">We combine fresh ideas with modern technology to create distinctive solutions.</p>
+            </article>
+            <article class="why-card">
+              <span class="process-num tabular-nums">03</span>
+              <h3>Quality &amp; Excellence</h3>
+              <p class="body-sm">We maintain high standards throughout every stage of design and development.</p>
+            </article>
+            <article class="why-card">
+              <span class="process-num tabular-nums">04</span>
+              <h3>Collaborative Partnership</h3>
+              <p class="body-sm">We work closely with clients to understand their goals and deliver results.</p>
+            </article>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Client Experiences</span>
+          <h2 class="headline-lg" style="margin-top: 10px;">Building Relationships Through Great Experiences.</h2>
+
+          <div class="testimonials-grid">
+            <article class="testimonial-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="testimonial-quote">"The team understood our requirements and transformed our ideas into a clean, professional digital experience."</p>
+              </div>
+              <footer class="testimonial-author">
+                <img src="./assets/avatar-ananya.svg" alt="Ananya Krishnan monogram avatar" />
+                <div>
+                  <div class="testimonial-name">Ananya Krishnan</div>
+                  <div class="testimonial-role">Founder (Sample)</div>
+                </div>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="testimonial-quote">"Their creative approach and attention to detail helped us develop a better digital product."</p>
+              </div>
+              <footer class="testimonial-author">
+                <img src="./assets/avatar-daniel.svg" alt="Daniel Mercer monogram avatar" />
+                <div>
+                  <div class="testimonial-name">Daniel Mercer</div>
+                  <div class="testimonial-role">Product Manager (Sample)</div>
+                </div>
+              </footer>
+            </article>
+
+            <article class="testimonial-card">
+              <div>
+                <div class="stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <p class="testimonial-quote">"A professional team with a strong understanding of design and technology."</p>
+              </div>
+              <footer class="testimonial-author">
+                <img src="./assets/avatar-rajesh.svg" alt="Rajesh Nair monogram avatar" />
+                <div>
+                  <div class="testimonial-name">Rajesh Nair</div>
+                  <div class="testimonial-role">Director (Sample)</div>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ Section
+         ============================================================ -->
+    <section id="faq" aria-label="Frequently Asked Questions" class="section section--bordered-bottom">
+      <div class="container faq-grid reveal">
+        <div class="faq-intro">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="headline-lg">Common Questions Answered.</h2>
+          <p class="body-md">
+            Clear answers on how we scope projects, collaborate with product teams, and deliver production-ready digital products.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span>How long does a typical UI/UX or web project take?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a1" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Brand and landing page engagements typically wrap in 3 to 5 weeks, while end-to-end SaaS or mobile product design and development spans 6 to 12 weeks depending on scope.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span>Do you handle both design and full-stack development?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a2" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Our designers and engineers work side-by-side from day one so every Figma component translates cleanly into responsive web, mobile, and dashboard code.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span>Can we start with a focused discovery workshop or MVP?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a3" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Absolutely. Many startups begin with a 1-week product discovery and interactive prototype sprint before committing to full engineering.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span>What do you deliver at handoff and after launch?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a4" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">You receive organized Figma design systems, production source code, documentation, and optional ongoing retainer support for feature iterations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Contact Form Section
+         ============================================================ -->
+    <section id="contact" class="section">
+      <div class="container contact-grid reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="headline-lg">Let's Discuss Your Project.</h2>
+          <p class="body-md">Tell us what you are building and we will follow up within one business day with recommended next steps.</p>
+
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for new projects &amp; sprints</span>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Email</div>
+                  <div class="contact-detail-value">hello@designpettai.com</div>
+                </div>
+              </div>
+              <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
+            </div>
+
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Phone</div>
+                  <div class="contact-detail-value">+91 XXXXX XXXXX</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Location</div>
+                  <div class="contact-detail-value">Chennai, Tamil Nadu, India</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="history-toggle-btn" class="enquiry-history-toggle" hidden aria-expanded="false" aria-controls="history-panel">
+            <span>Recent Demo Enquiries</span>
+            <span id="history-count" class="history-count">0</span>
+          </button>
+
+          <div id="history-panel" class="history-panel" hidden>
+            <div class="history-panel-head">
+              <span>Saved locally in your browser (demo mode)</span>
+              <button type="button" id="history-clear-btn" class="history-clear">Clear all</button>
+            </div>
+            <div id="history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="enquiry-card">
+          <form id="enquiry-form" class="enquiry-form" novalidate>
+            <div id="form-context-banner" class="context-banner" hidden>
+              <span id="form-context-text"></span>
+              <button type="button" id="form-context-dismiss" class="context-dismiss" aria-label="Clear pre-filled context">&times;</button>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Full Name *</span>
+                <input id="field-name" name="name" type="text" required placeholder="Enter your full name" class="field-input" autocomplete="name" />
+                <span id="err-name" class="field-error" role="alert"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Email Address *</span>
+                <input id="field-email" name="email" type="email" required placeholder="you@company.com" class="field-input" autocomplete="email" />
+                <span id="err-email" class="field-error" role="alert"></span>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Company Name</span>
+                <input id="field-company" name="company" type="text" placeholder="Your company" class="field-input" autocomplete="organization" />
+                <span class="field-error" aria-hidden="true"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Service Required</span>
+                <select id="field-service" name="service" class="field-input">
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Product Design">Product Design</option>
+                  <option value="Website Design">Website Design</option>
+                  <option value="Application Development">Application Development</option>
+                  <option value="Branding">Branding</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+                <span class="field-error" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Target Timeline</span>
+              <div class="timeline-chips" role="group" aria-label="Select target timeline">
+                <button type="button" class="timeline-chip is-selected" data-timeline="ASAP (2-4 Weeks)">ASAP (2-4 Weeks)</button>
+                <button type="button" class="timeline-chip" data-timeline="1-2 Months">1-2 Months</button>
+                <button type="button" class="timeline-chip" data-timeline="3+ Months">3+ Months</button>
+                <button type="button" class="timeline-chip" data-timeline="Exploring Options">Exploring Options</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Project Details *</span>
+              <textarea id="field-details" name="details" rows="4" required placeholder="Tell us about your goals, audience, and what you would like to build..." class="field-input"></textarea>
+              <span id="err-details" class="field-error" role="alert"></span>
+            </label>
+
+            <div class="form-footer">
+              <button id="submit-enquiry-btn" type="submit" class="btn btn--primary">
+                <span id="submit-btn-label">Send Your Enquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span id="form-storage-note" class="demo-note">Syncs to Google Sheets once URL is set in data.js</span>
+            </div>
+          </form>
+
+          <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="headline-md">Enquiry Received!</h3>
+              <p id="success-message" class="body-md" style="margin-top: 6px;"></p>
+            </div>
+            <div class="success-ref-box">
+              <div>
+                <div class="modal-meta-label">Reference ID</div>
+                <div id="success-ref-id" class="modal-meta-val text-lime tabular-nums"></div>
+              </div>
+              <div>
+                <div class="modal-meta-label">Selected Service</div>
+                <div id="success-service" class="modal-meta-val"></div>
+              </div>
+            </div>
+            <button type="button" id="send-another-btn" class="btn btn--secondary">Submit Another Enquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img class="footer-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+        <p class="body-sm text-lime" style="margin-top: 8px; color: var(--lime-brand);">
+          Designing meaningful experiences. Developing innovative solutions. Building digital futures.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <p class="body-sm">© 2026 Design Pettai. All Rights Reserved.</p>
+        <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       Case Study Modal
+       ============================================================ -->
+  <div id="case-study-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close case study modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <img id="case-modal-img" class="modal-hero-img" src="" alt="" />
+      <div class="modal-body">
+        <div class="modal-header-block">
+          <span id="case-modal-category" class="eyebrow"></span>
+          <h3 id="case-modal-title" class="headline-lg"></h3>
+          <p id="case-modal-summary" class="body-md"></p>
+        </div>
+
+        <div class="modal-meta-row">
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Client</div>
+            <div id="case-modal-client" class="modal-meta-val"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Year</div>
+            <div id="case-modal-year" class="modal-meta-val tabular-nums"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Role</div>
+            <div id="case-modal-role" class="modal-meta-val"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Duration</div>
+            <div id="case-modal-duration" class="modal-meta-val"></div>
+          </div>
+        </div>
+
+        <div class="modal-two-col">
+          <div class="modal-section-card">
+            <h4>The Challenge</h4>
+            <p id="case-modal-challenge" class="body-sm"></p>
+          </div>
+          <div class="modal-section-card">
+            <h4>Our Solution</h4>
+            <p id="case-modal-solution" class="body-sm"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="modal-meta-label" style="margin-bottom: 10px;">Projected / Sample Impact</div>
+          <div id="case-modal-impact" class="impact-grid"></div>
+        </div>
+
+        <div>
+          <div class="modal-meta-label" style="margin-bottom: 10px;">Key Deliverables</div>
+          <div id="case-modal-deliverables" class="tag-list"></div>
+        </div>
+
+        <div class="modal-footer-nav">
+          <div class="modal-pager">
+            <button type="button" id="case-prev-btn" class="btn btn--secondary btn--sm">← Prev</button>
+            <button type="button" id="case-next-btn" class="btn btn--secondary btn--sm">Next →</button>
+          </div>
+          <button type="button" id="case-enquire-btn" class="btn btn--primary btn--sm">Start a Similar Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Service Detail Modal
+       ============================================================ -->
+  <div id="service-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close service modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-body" style="padding-top: 32px;">
+        <div class="modal-header-block">
+          <span class="eyebrow">Service Breakdown</span>
+          <h3 id="service-modal-title" class="headline-lg"></h3>
+          <p id="service-modal-desc" class="body-md"></p>
+        </div>
+
+        <div class="modal-two-col">
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Typical Timeline</div>
+            <div id="service-modal-timeline" class="modal-meta-val text-lime"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Engagement Model</div>
+            <div id="service-modal-engagement" class="modal-meta-val"></div>
+          </div>
+        </div>
+
+        <div class="modal-section-card">
+          <h4>What You Get</h4>
+          <ul id="service-modal-deliverables" class="process-detail-list" style="margin-top: 8px;"></ul>
+        </div>
+
+        <div>
+          <div class="modal-meta-label" style="margin-bottom: 10px;">Tools &amp; Stack</div>
+          <div id="service-modal-tools" class="tag-list"></div>
+        </div>
+
+        <div class="modal-footer-nav">
+          <span id="service-modal-highlight" class="body-sm"></span>
+          <button type="button" id="service-enquire-btn" class="btn btn--primary btn--sm">Request This Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Studio Story Modal
+       ============================================================ -->
+  <div id="story-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close studio story modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-body" style="padding-top: 32px;">
+        <div class="modal-header-block">
+          <span class="eyebrow">Our Story</span>
+          <h3 id="story-modal-title" class="headline-lg">Built at the Intersection of Craft &amp; Code.</h3>
+          <p id="story-modal-intro" class="body-md"></p>
+        </div>
+
+        <div id="story-timeline" class="story-timeline"></div>
+
+        <div>
+          <div class="modal-meta-label" style="margin-bottom: 10px;">Studio Principles</div>
+          <div id="story-principles" class="tag-list"></div>
+        </div>
+
+        <div class="modal-footer-nav">
+          <span class="body-sm">Chennai, Tamil Nadu, India</span>
+          <a href="#contact" id="story-cta-btn" class="btn btn--primary btn--sm">Work With Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="dmBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2D42"/>
+      <stop offset="100%" stop-color="#11111A"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#dmBg)"/>
+  <circle cx="45" cy="160" r="62" fill="#7D39EB" opacity="0.34"/>
+  <text x="100" y="120" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="68" font-weight="700">DM</text>
+</svg>

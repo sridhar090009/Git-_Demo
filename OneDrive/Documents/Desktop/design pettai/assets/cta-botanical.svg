@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <radialGradient id="cbCore" cx="62%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#FFFDE0" stop-opacity="0.96"/>
+      <stop offset="18%" stop-color="#C6FF33" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#7D39EB" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0A0A0E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frondL" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6FF33" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ECFFB3" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="frondV" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C6FF33" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#9A5CFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7D39EB" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="cbGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cbBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="#0A0A0E"/>
+  <rect width="960" height="540" fill="url(#cbCore)"/>
+
+  <!-- Soft outer burst halo -->
+  <circle cx="595" cy="270" r="190" fill="#C6FF33" opacity="0.14" filter="url(#cbBlur)"/>
+
+  <!-- Sculptural Glass Botanical Starburst -->
+  <g transform="translate(595, 270)">
+    <g filter="url(#cbGlow)">
+      <path d="M0,0 C-18,-95 16,-195 0,-230 C-18,-195 14,-95 0,0 Z" fill="url(#frondL)" transform="rotate(0)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-225 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(24)"/>
+      <path d="M0,0 C-18,-95 18,-185 0,-215 C-18,-185 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(48)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-225 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(72)"/>
+      <path d="M0,0 C-18,-95 18,-190 0,-228 C-18,-190 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(96)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-220 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(120)"/>
+      <path d="M0,0 C-18,-95 18,-185 0,-215 C-18,-185 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(144)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-225 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(168)"/>
+      <path d="M0,0 C-18,-95 16,-195 0,-230 C-18,-195 14,-95 0,0 Z" fill="url(#frondL)" transform="rotate(192)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-220 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(216)"/>
+      <path d="M0,0 C-18,-95 18,-185 0,-218 C-18,-185 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(240)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-226 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(264)"/>
+      <path d="M0,0 C-18,-95 18,-185 0,-216 C-18,-185 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(288)"/>
+      <path d="M0,0 C-22,-95 22,-180 0,-224 C-22,-180 18,-95 0,0 Z" fill="url(#frondV)" transform="rotate(312)"/>
+      <path d="M0,0 C-18,-95 18,-188 0,-220 C-18,-188 16,-95 0,0 Z" fill="url(#frondL)" transform="rotate(336)"/>
+    </g>
+
+    <!-- Inner petal crown -->
+    <g opacity="0.9">
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#F4FFCC" stroke-width="2" transform="rotate(15)"/>
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#C6FF33" stroke-width="2" transform="rotate(75)"/>
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#DFC8FF" stroke-width="2" transform="rotate(135)"/>
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#C6FF33" stroke-width="2" transform="rotate(195)"/>
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#F4FFCC" stroke-width="2" transform="rotate(255)"/>
+      <ellipse cx="0" cy="-76" rx="18" ry="64" fill="none" stroke="#DFC8FF" stroke-width="2" transform="rotate(315)"/>
+    </g>
+
+    <!-- Luminous stamen particles -->
+    <g fill="#F8FFDC">
+      <circle cx="-130" cy="-98" r="2.6"/>
+      <circle cx="142" cy="-118" r="3"/>
+      <circle cx="176" cy="52" r="2.2"/>
+      <circle cx="-164" cy="78" r="2.4"/>
+      <circle cx="62" cy="168" r="2.5"/>
+      <circle cx="-44" cy="-164" r="2.2"/>
+    </g>
+
+    <!-- Bright center core -->
+    <circle cx="0" cy="0" r="34" fill="#FFFCE0" opacity="0.92" filter="url(#cbGlow)"/>
+    <circle cx="0" cy="0" r="18" fill="#FFFFFF"/>
+  </g>
+</svg>

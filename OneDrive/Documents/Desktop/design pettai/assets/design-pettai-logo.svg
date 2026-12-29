@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 96" role="img" aria-label="Design Pettai">
+  <title>Design Pettai</title>
+
+  <!-- Bold geometric stencil-cut electric lime D -->
+  <g fill="#D9F01A">
+    <!-- Left vertical stem -->
+    <rect x="4" y="8" width="21" height="80" rx="1" />
+    <!-- Curved outer loop with clean vertical gap beside bottom of stem -->
+    <path d="M25 8 H49 C80 8 98 24 98 48 C98 72 80 88 49 88 H30 V68 H47 C65 68 75 60 75 48 C75 36 65 28 47 28 H25 Z" />
+  </g>
+
+  <!-- Tilted stacked electric indigo wordmark -->
+  <g transform="translate(108, 49) rotate(-7.5)" fill="#4D26F0" font-family="'Oswald', 'Arial Narrow', 'Poppins', 'Impact', sans-serif" font-weight="700" letter-spacing="1.2">
+    <text x="0" y="-4" font-size="36">DESIGN</text>
+    <text x="0" y="32" font-size="36">PETTAI</text>
+  </g>
+
+  <!-- Subtle dark curved slice hugging the right arc of the lime D -->
+  <path d="M96 14 C114 31 116 63 101 84" fill="none" stroke="#0A0A0E" stroke-width="4.2" stroke-linecap="round" />
+</svg>

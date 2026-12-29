@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <radialGradient id="bgGlowV" cx="35%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#7D39EB" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#2B1454" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0A0A0E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlowL" cx="72%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#C6FF33" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0A0A0E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slabTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#35354A"/>
+      <stop offset="100%" stop-color="#15151E"/>
+    </linearGradient>
+    <linearGradient id="slabLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E1E2B"/>
+      <stop offset="100%" stop-color="#08080C"/>
+    </linearGradient>
+    <linearGradient id="slabRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A2044"/>
+      <stop offset="100%" stop-color="#0B0B11"/>
+    </linearGradient>
+    <linearGradient id="prismFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B794FF" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#7D39EB" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#2B1454" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="prismSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9A5CFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#3D1682" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="sphereV" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#E9DDFF"/>
+      <stop offset="28%" stop-color="#9D62FF"/>
+      <stop offset="68%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#1A0B36"/>
+    </radialGradient>
+    <radialGradient id="sphereObs" cx="35%" cy="25%" r="72%">
+      <stop offset="0%" stop-color="#6A6A82"/>
+      <stop offset="30%" stop-color="#222230"/>
+      <stop offset="75%" stop-color="#0C0C12"/>
+      <stop offset="100%" stop-color="#020204"/>
+    </radialGradient>
+    <linearGradient id="limeRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFFAD"/>
+      <stop offset="40%" stop-color="#C6FF33"/>
+      <stop offset="100%" stop-color="#6E9900"/>
+    </linearGradient>
+    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="600" fill="#08080D"/>
+  <rect width="960" height="600" fill="url(#bgGlowV)"/>
+  <rect width="960" height="600" fill="url(#bgGlowL)"/>
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+    <path d="M0 120H960M0 240H960M0 360H960M0 480H960"/>
+    <path d="M160 0V600M320 0V600M480 0V600M640 0V600M800 0V600"/>
+  </g>
+
+  <!-- Floor shadow -->
+  <ellipse cx="480" cy="495" rx="290" ry="42" fill="#000000" opacity="0.72" filter="url(#softShadow)"/>
+
+  <!-- Back obsidian monolith cube -->
+  <g transform="translate(210, 180)">
+    <polygon points="160,0 320,84 160,168 0,84" fill="url(#slabTop)" stroke="#4C4C66" stroke-width="1.2" stroke-opacity="0.5"/>
+    <polygon points="0,84 160,168 160,315 0,231" fill="url(#slabLeft)"/>
+    <polygon points="160,168 320,84 320,231 160,315" fill="url(#slabRight)"/>
+    <!-- Edge rim highlight -->
+    <polyline points="0,84 160,0 320,84" fill="none" stroke="#C6FF33" stroke-opacity="0.32" stroke-width="1.5"/>
+  </g>
+
+  <!-- Interlocking glossy obsidian sphere -->
+  <circle cx="315" cy="240" r="88" fill="url(#sphereObs)"/>
+  <ellipse cx="288" cy="200" rx="28" ry="14" transform="rotate(-28 288 200)" fill="#FFFFFF" opacity="0.16" filter="url(#blurGlow)"/>
+  <circle cx="315" cy="240" r="88" fill="none" stroke="#7D39EB" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Translucent electric violet faceted crystal prism -->
+  <g transform="translate(410, 88)">
+    <polygon points="110,0 220,175 110,255 0,175" fill="url(#prismFace)" stroke="#E9DDFF" stroke-opacity="0.45" stroke-width="1.2"/>
+    <polygon points="110,0 220,175 110,145" fill="#FFFFFF" opacity="0.14"/>
+    <polygon points="0,175 110,255 110,360 0,280" fill="url(#prismSide)" stroke="#C8A8FF" stroke-opacity="0.35" stroke-width="1"/>
+    <polygon points="110,255 220,175 220,280 110,360" fill="#461EE7" opacity="0.72" stroke="#9F7AEA" stroke-opacity="0.3" stroke-width="1"/>
+    <!-- Inner glowing core line -->
+    <line x1="110" y1="0" x2="110" y2="360" stroke="#E9DDFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  </g>
+
+  <!-- Electric violet floating sphere -->
+  <circle cx="670" cy="210" r="62" fill="url(#sphereV)"/>
+  <circle cx="670" cy="210" r="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Glowing neon lime floating torus ring -->
+  <g transform="translate(520, 345) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="145" ry="52" fill="none" stroke="#C6FF33" stroke-width="26" opacity="0.28" filter="url(#blurGlow)"/>
+    <ellipse cx="0" cy="0" rx="145" ry="52" fill="none" stroke="url(#limeRing)" stroke-width="20"/>
+    <ellipse cx="0" cy="-3" rx="145" ry="52" fill="none" stroke="#F4FFCC" stroke-width="3" opacity="0.75"/>
+  </g>
+
+  <!-- Small floating precision accents -->
+  <rect x="195" y="135" width="38" height="38" rx="10" transform="rotate(22 214 154)" fill="#1A1A26" stroke="#C6FF33" stroke-width="1.8"/>
+  <circle cx="755" cy="368" r="14" fill="#C6FF33"/>
+  <circle cx="755" cy="368" r="24" fill="#C6FF33" opacity="0.2" filter="url(#blurGlow)"/>
+  <circle cx="155" cy="405" r="8" fill="#7D39EB"/>
+
+  <!-- Ambient frame vignette -->
+  <rect width="960" height="600" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+</svg>
