@@ -378,25 +378,25 @@ ul, ol {
 .hero-ribbon-stage {
   position: relative;
   z-index: 2;
-  width: 120vw;
-  margin-left: -10vw;
-  padding: 18px 0;
+  width: 124vw;
+  margin-left: -12vw;
+  padding: 8px 0 14px;
   perspective: 1200px;
   transform-style: preserve-3d;
-  transform: rotate(-6.2deg) rotateX(6deg);
+  transform: rotate(-6.5deg) rotateX(8deg);
   transition: transform 280ms var(--ease-out);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 
 .hero-ribbon-track {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   width: max-content;
   will-change: transform;
-  animation: ribbon-scroll 26s linear infinite;
+  animation: ribbon-scroll 24s linear infinite;
 }
 
 .hero-ribbon-stage:hover .hero-ribbon-track,
@@ -416,13 +416,13 @@ ul, ol {
 .hero-ribbon-card {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(190px, 16vw, 268px);
+  width: clamp(190px, 15.5vw, 260px);
   aspect-ratio: 16 / 10;
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   background-color: var(--surface-container);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.56);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58);
   transform: translateZ(0);
   transition: transform 280ms var(--ease-card),
               border-color 200ms var(--ease-out),
@@ -490,16 +490,16 @@ ul, ol {
 .hero-kinetic-title {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 14px;
   width: 100%;
-  max-width: 1060px;
+  max-width: 1180px;
   font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 58px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 4.8vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   font-weight: 700;
   color: var(--on-surface);
-  text-wrap: balance;
 }
 
 .kinetic-line {
@@ -508,11 +508,24 @@ ul, ol {
 }
 
 .kinetic-line--top {
+  align-self: flex-end;
+  padding-right: clamp(0px, 4vw, 60px);
   animation: kinetic-slide-right 1050ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 
 .kinetic-line--bottom {
+  align-self: flex-start;
+  padding-left: clamp(0px, 4vw, 60px);
   animation: kinetic-slide-left 1050ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+@media (max-width: 768px) {
+  .kinetic-line--top,
+  .kinetic-line--bottom {
+    align-self: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 @keyframes kinetic-slide-right {
@@ -552,7 +565,15 @@ ul, ol {
 }
 
 .hero-showcase-desc {
-  max-width: 56ch;
+  display: block;
+  max-width: 44ch;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #B494FF;
+  margin: 4px auto;
 }
 
 .hero-actions--center {
