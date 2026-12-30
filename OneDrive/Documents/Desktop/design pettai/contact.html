@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Design Pettai</title>
+  <meta name="description" content="Get in touch with Design Pettai to start your UI/UX, product design, web, or branding project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link" aria-label="Design Pettai Home">
+        <img class="brand-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link" data-section="home">Home</a>
+        <a href="./about.html" class="nav-link" data-section="about">About</a>
+        <a href="./services.html" class="nav-link" data-section="services">Services</a>
+        <a href="./portfolio.html" class="nav-link" data-section="portfolio">Portfolio</a>
+        <a href="./contact.html" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./contact.html" class="btn btn--primary btn--sm header-cta">Let's Talk</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="mobile-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="mobile-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="./index.html" class="mobile-nav-link" data-section="home">Home</a>
+        <a href="./about.html" class="mobile-nav-link" data-section="about">About</a>
+        <a href="./services.html" class="mobile-nav-link" data-section="services">Services</a>
+        <a href="./portfolio.html" class="mobile-nav-link" data-section="portfolio">Portfolio</a>
+        <a href="./contact.html" class="mobile-nav-link" data-section="contact">Contact</a>
+        <a href="./contact.html" class="btn btn--primary mobile-nav-cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Contact</span>
+        </nav>
+        <h1 class="display-lg">Let's Discuss Your <span class="text-lime">Project.</span></h1>
+        <p class="body-lg">Share your goals, timeline, and requirements — enquiries sync straight to our Google Sheet once deployed.</p>
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="section">
+      <div class="container contact-grid reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="headline-lg">Start a Conversation.</h2>
+          <p class="body-md">Tell us what you are building and we will follow up within one business day with recommended next steps.</p>
+
+          <div class="availability-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for new projects &amp; sprints</span>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Email</div>
+                  <div class="contact-detail-value">hello@designpettai.com</div>
+                </div>
+              </div>
+              <button type="button" id="copy-email-btn" class="copy-btn">Copy</button>
+            </div>
+
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Phone</div>
+                  <div class="contact-detail-value">+91 XXXXX XXXXX</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-detail-card">
+              <div class="contact-detail-left">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <div class="contact-detail-label">Location</div>
+                  <div class="contact-detail-value">Chennai, Tamil Nadu, India</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="history-toggle-btn" class="enquiry-history-toggle" hidden aria-expanded="false" aria-controls="history-panel">
+            <span>Stored Enquiries Database</span>
+            <span id="history-count" class="history-count">0</span>
+          </button>
+
+          <div id="history-panel" class="history-panel" hidden>
+            <div class="history-panel-head">
+              <span id="history-storage-label">Saved in enquiries.json</span>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <a href="./api/enquiries.csv" id="history-export-btn" class="history-export" download="design-pettai-enquiries.csv">Export CSV</a>
+                <button type="button" id="history-clear-btn" class="history-clear">Clear all</button>
+              </div>
+            </div>
+            <div id="history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="enquiry-card">
+          <form id="enquiry-form" class="enquiry-form" novalidate>
+            <div id="form-context-banner" class="context-banner" hidden>
+              <span id="form-context-text"></span>
+              <button type="button" id="form-context-dismiss" class="context-dismiss" aria-label="Clear pre-filled context">&times;</button>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Full Name *</span>
+                <input id="field-name" name="name" type="text" required placeholder="Enter your full name" class="field-input" autocomplete="name" />
+                <span id="err-name" class="field-error" role="alert"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Email Address *</span>
+                <input id="field-email" name="email" type="email" required placeholder="you@company.com" class="field-input" autocomplete="email" />
+                <span id="err-email" class="field-error" role="alert"></span>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label">Company Name</span>
+                <input id="field-company" name="company" type="text" placeholder="Your company" class="field-input" autocomplete="organization" />
+                <span class="field-error" aria-hidden="true"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Service Required</span>
+                <select id="field-service" name="service" class="field-input">
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Product Design">Product Design</option>
+                  <option value="Website Design">Website Design</option>
+                  <option value="Application Development">Application Development</option>
+                  <option value="Branding">Branding</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                </select>
+                <span class="field-error" aria-hidden="true"></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Target Timeline</span>
+              <div class="timeline-chips" role="group" aria-label="Select target timeline">
+                <button type="button" class="timeline-chip is-selected" data-timeline="ASAP (2-4 Weeks)">ASAP (2-4 Weeks)</button>
+                <button type="button" class="timeline-chip" data-timeline="1-2 Months">1-2 Months</button>
+                <button type="button" class="timeline-chip" data-timeline="3+ Months">3+ Months</button>
+                <button type="button" class="timeline-chip" data-timeline="Exploring Options">Exploring Options</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Project Details *</span>
+              <textarea id="field-details" name="details" rows="4" required placeholder="Tell us about your goals, audience, and what you would like to build..." class="field-input"></textarea>
+              <span id="err-details" class="field-error" role="alert"></span>
+            </label>
+
+            <div class="form-footer">
+              <button id="submit-enquiry-btn" type="submit" class="btn btn--primary">
+                <span id="submit-btn-label">Send Your Enquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span id="form-storage-note" class="demo-note">Saves to local database (enquiries.json &amp; enquiries.csv)</span>
+            </div>
+          </form>
+
+          <div id="form-success" class="form-success" hidden role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h3 class="headline-md">Enquiry Received!</h3>
+              <p id="success-message" class="body-md" style="margin-top: 6px;"></p>
+            </div>
+            <div class="success-ref-box">
+              <div>
+                <div class="modal-meta-label">Reference ID</div>
+                <div id="success-ref-id" class="modal-meta-val text-lime tabular-nums"></div>
+              </div>
+              <div>
+                <div class="modal-meta-label">Selected Service</div>
+                <div id="success-service" class="modal-meta-val"></div>
+              </div>
+            </div>
+            <button type="button" id="send-another-btn" class="btn btn--secondary">Submit Another Enquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" aria-label="Frequently Asked Questions" class="section section--alt section--bordered-top">
+      <div class="container faq-grid reveal">
+        <div class="faq-intro">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="headline-lg">Before You Reach Out.</h2>
+          <p class="body-md">
+            Quick answers on timelines, handoff deliverables, and starting with a focused discovery sprint.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span>How long does a typical UI/UX or web project take?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a1" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Brand and landing page engagements typically wrap in 3 to 5 weeks, while end-to-end SaaS or mobile product design and development spans 6 to 12 weeks depending on scope.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span>Can we start with a focused discovery workshop or MVP?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a2" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Absolutely. Many startups begin with a 1-week product discovery and interactive prototype sprint before committing to full engineering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img class="footer-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+        <p class="body-sm text-lime" style="margin-top: 8px; color: var(--lime-brand);">
+          Designing meaningful experiences. Developing innovative solutions. Building digital futures.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./portfolio.html">Portfolio</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <p class="body-sm">© 2026 Design Pettai. All Rights Reserved.</p>
+        <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Design Pettai</title>
+  <meta name="description" content="Explore Design Pettai services: UI/UX design, product design, website design, application development, branding, and digital marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link" aria-label="Design Pettai Home">
+        <img class="brand-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link" data-section="home">Home</a>
+        <a href="./about.html" class="nav-link" data-section="about">About</a>
+        <a href="./services.html" class="nav-link" data-section="services">Services</a>
+        <a href="./portfolio.html" class="nav-link" data-section="portfolio">Portfolio</a>
+        <a href="./contact.html" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./contact.html" class="btn btn--primary btn--sm header-cta">Let's Talk</a>
+        <button id="mobile-menu-btn" class="icon-btn mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg id="mobile-menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="mobile-menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="./index.html" class="mobile-nav-link" data-section="home">Home</a>
+        <a href="./about.html" class="mobile-nav-link" data-section="about">About</a>
+        <a href="./services.html" class="mobile-nav-link" data-section="services">Services</a>
+        <a href="./portfolio.html" class="mobile-nav-link" data-section="portfolio">Portfolio</a>
+        <a href="./contact.html" class="mobile-nav-link" data-section="contact">Contact</a>
+        <a href="./contact.html" class="btn btn--primary mobile-nav-cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Services</span>
+        </nav>
+        <h1 class="display-lg">Complete Digital <span class="text-lime">Solutions.</span></h1>
+        <p class="body-lg">Strategy, design systems, full-stack engineering, and growth campaigns delivered as focused sprints or dedicated pods.</p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section--alt">
+      <div class="container services-grid reveal">
+        <div class="services-feature">
+          <div class="services-feature-copy">
+            <span class="eyebrow eyebrow--on-violet">What We Do</span>
+            <h2 class="headline-lg">Complete Digital Solutions for Modern Businesses.</h2>
+            <p>We combine creativity, strategy and technology to build digital solutions that help businesses grow. Select any service to view deliverables and timelines.</p>
+          </div>
+
+          <div class="services-art-frame">
+            <img src="./studio-media/services-art.jpg" alt="Geometric black, electric violet and neon lime 3D studio sculpture" />
+          </div>
+        </div>
+
+        <div id="services-list" class="services-list" aria-label="Agency Services"></div>
+      </div>
+    </section>
+
+    <!-- Our Process -->
+    <section id="process" class="section section--bordered-top">
+      <div class="container reveal">
+        <div class="process-banner">
+          <div>
+            <span class="eyebrow eyebrow--on-violet">Our Process</span>
+            <h2 class="headline-lg" style="margin-top: 8px;">How We Work.</h2>
+          </div>
+          <p>Click any stage below to see exactly what happens each week during a Design Pettai engagement.</p>
+        </div>
+
+        <div id="process-grid" class="process-grid" role="tablist" aria-label="Process stages"></div>
+        <div id="process-detail" class="process-detail" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" aria-label="Frequently Asked Questions" class="section section--alt section--bordered-top">
+      <div class="container faq-grid reveal">
+        <div class="faq-intro">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="headline-lg">Common Questions Answered.</h2>
+          <p class="body-md">
+            Clear answers on how we scope projects, collaborate with product teams, and deliver production-ready digital products.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-a1">
+              <span>How long does a typical UI/UX or web project take?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a1" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Brand and landing page engagements typically wrap in 3 to 5 weeks, while end-to-end SaaS or mobile product design and development spans 6 to 12 weeks depending on scope.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+              <span>Do you handle both design and full-stack development?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a2" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Yes. Our designers and engineers work side-by-side from day one so every Figma component translates cleanly into responsive web, mobile, and dashboard code.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+              <span>Can we start with a focused discovery workshop or MVP?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a3" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Absolutely. Many startups begin with a 1-week product discovery and interactive prototype sprint before committing to full engineering.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+              <span>What do you deliver at handoff and after launch?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="faq-a4" class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">You receive organized Figma design systems, production source code, documentation, and optional ongoing retainer support for feature iterations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-section">
+      <div class="container reveal">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 class="headline-lg">Need a Custom Scope?</h2>
+            <p>Let's pick the right combination of design, engineering, and brand strategy for your product.</p>
+            <a href="./contact.html" class="btn btn--dark">
+              <span>Request a Proposal</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+          <div class="cta-visual">
+            <img src="./studio-media/hero-sculpture.jpg" alt="Abstract obsidian black, electric violet and neon lime 3D metallic sculpture" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <img class="footer-logo" src="./assets/design-pettai-logo.svg" alt="Design Pettai" />
+        <p class="body-sm text-lime" style="margin-top: 8px; color: var(--lime-brand);">
+          Designing meaningful experiences. Developing innovative solutions. Building digital futures.
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./portfolio.html">Portfolio</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+
+      <div class="footer-bottom">
+        <p class="body-sm">© 2026 Design Pettai. All Rights Reserved.</p>
+        <button type="button" id="back-to-top-btn" class="back-to-top" aria-label="Back to top">
+          <span>Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Detail Modal -->
+  <div id="service-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close service modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-body" style="padding-top: 32px;">
+        <div class="modal-header-block">
+          <span class="eyebrow">Service Breakdown</span>
+          <h3 id="service-modal-title" class="headline-lg"></h3>
+          <p id="service-modal-desc" class="body-md"></p>
+        </div>
+
+        <div class="modal-two-col">
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Typical Timeline</div>
+            <div id="service-modal-timeline" class="modal-meta-val text-lime"></div>
+          </div>
+          <div class="modal-meta-item">
+            <div class="modal-meta-label">Engagement Model</div>
+            <div id="service-modal-engagement" class="modal-meta-val"></div>
+          </div>
+        </div>
+
+        <div class="modal-section-card">
+          <h4>What You Get</h4>
+          <ul id="service-modal-deliverables" class="process-detail-list" style="margin-top: 8px;"></ul>
+        </div>
+
+        <div>
+          <div class="modal-meta-label" style="margin-bottom: 10px;">Tools &amp; Stack</div>
+          <div id="service-modal-tools" class="tag-list"></div>
+        </div>
+
+        <div class="modal-footer-nav">
+          <span id="service-modal-highlight" class="body-sm"></span>
+          <button type="button" id="service-enquire-btn" class="btn btn--primary btn--sm">Request This Service</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

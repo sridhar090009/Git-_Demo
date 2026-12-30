@@ -74,24 +74,29 @@
       const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
       progressBar.style.width = `${pct.toFixed(1)}%`;
     }
-
-    let currentId = 'home';
-    for (const sec of trackedSections) {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 160) {
-        currentId = sec.id;
-      }
-    }
-    navLinks.forEach((link) => {
-      const match = link.dataset.section === currentId;
-      link.classList.toggle('is-active', match);
-      if (match) {
-        link.setAttribute('aria-current', 'page');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
   }
+
+  // Highlight active navigation link based on current HTML page
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  const pageMap = {
+    '': 'home',
+    'index.html': 'home',
+    'about.html': 'about',
+    'services.html': 'services',
+    'portfolio.html': 'portfolio',
+    'contact.html': 'contact',
+  };
+  const currentPageKey = pageMap[currentPath] || 'home';
+  navLinks.forEach((link) => {
+    const match = link.dataset.section === currentPageKey;
+    link.classList.toggle('is-active', match);
+    if (match) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
 
@@ -237,14 +242,24 @@
   const formSuccessEl = document.getElementById('form-success');
 
   function prefillEnquiry(serviceName, contextLabel, starterNote) {
-    if (formEl && formSuccessEl) {
+    // If we are not on contact.html, navigate there with query params so the form pre-fills cleanly
+    if (!formEl) {
+      const params = new URLSearchParams();
+      if (serviceName) params.set('service', serviceName);
+      if (contextLabel) params.set('context', contextLabel);
+      if (starterNote) params.set('note', starterNote);
+      window.location.href = `./contact.html?${params.toString()}`;
+      return;
+    }
+
+    if (formSuccessEl) {
       formEl.hidden = false;
       formSuccessEl.hidden = true;
     }
     if (serviceSelect && serviceName) {
       serviceSelect.value = serviceName;
     }
-    if (contextBanner && contextText) {
+    if (contextBanner && contextText && contextLabel) {
       contextText.textContent = contextLabel;
       contextBanner.hidden = false;
     }
@@ -258,6 +273,22 @@
         const nameField = document.getElementById('field-name');
         if (nameField) nameField.focus({ preventScroll: true });
       }, 450);
+    }
+  }
+
+  // Apply pre-filled query parameters when arriving on contact.html from another page
+  if (formEl) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramService = urlParams.get('service');
+    const paramContext = urlParams.get('context');
+    const paramNote = urlParams.get('note');
+    if (paramService && serviceSelect) serviceSelect.value = paramService;
+    if (paramContext && contextBanner && contextText) {
+      contextText.textContent = paramContext;
+      contextBanner.hidden = false;
+    }
+    if (paramNote && detailsField && !detailsField.value.trim()) {
+      detailsField.value = paramNote;
     }
   }
 
@@ -300,6 +331,41 @@
   }
   if (storyCtaBtn) {
     storyCtaBtn.addEventListener('click', () => closeModal());
+  }
+
+  /* ---------------- 3D Hero Project Ribbon (Home) ---------------- */
+  const heroRibbonTrack = document.getElementById('hero-ribbon-track');
+  const heroRibbonStage = document.getElementById('hero-ribbon-stage');
+  const heroSection = document.getElementById('home');
+
+  if (heroRibbonTrack && data.projects.length) {
+    const ribbonItems = [...data.projects, ...data.projects];
+    heroRibbonTrack.innerHTML = ribbonItems
+      .map(
+        (p) => `
+        <a href="./portfolio.html#${escapeHtml(p.id)}" class="hero-ribbon-card" aria-label="${escapeHtml(p.title)} — ${escapeHtml(p.category)}">
+          <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt)}" loading="eager" />
+          <div class="hero-ribbon-overlay">
+            <span class="hero-ribbon-cat">${escapeHtml(p.category)}</span>
+            <span class="hero-ribbon-title">${escapeHtml(p.title)}</span>
+          </div>
+        </a>`
+      )
+      .join('');
+  }
+
+  if (heroSection && heroRibbonStage && !prefersReducedMotion) {
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotX = 10 - ny * 7;
+      const rotY = nx * 8;
+      heroRibbonStage.style.transform = `rotate(-5.5deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    });
+    heroSection.addEventListener('pointerleave', () => {
+      heroRibbonStage.style.transform = 'rotate(-5.5deg) rotateX(10deg) rotateY(0deg)';
+    });
   }
 
   /* ---------------- Render Services & Service Modal ---------------- */
@@ -364,7 +430,7 @@
   const filtersEl = document.getElementById('portfolio-filters');
   const gridEl = document.getElementById('portfolio-grid');
   const emptyEl = document.getElementById('portfolio-empty');
-  const categories = ['all', 'Website Design', 'UI/UX Design', 'Product Design', 'Branding'];
+  const categories = ['all', 'UI/UX Design', 'Product Design', 'Mobile App Design', 'Branding'];
   let activeFilter = 'all';
 
   function renderFilters() {
@@ -504,6 +570,16 @@
   renderFilters();
   renderPortfolioCards();
 
+  // Open specific case study modal when navigated via ./portfolio.html#<id>
+  if (gridEl && window.location.hash) {
+    const targetId = window.location.hash.slice(1);
+    const matchIndex = data.projects.findIndex((p) => p.id === targetId);
+    if (matchIndex !== -1) {
+      showCaseStudy(matchIndex);
+      openModal(caseModal);
+    }
+  }
+
   /* ---------------- Process Interactive Steps ---------------- */
   const processGrid = document.getElementById('process-grid');
   const processDetail = document.getElementById('process-detail');
@@ -603,14 +679,15 @@
     });
   });
 
-  /* ---------------- Enquiry Form + Local Demo Persistence ---------------- */
+  /* ---------------- Enquiry Form + Server Database & Local Persistence ---------------- */
   const historyToggleBtn = document.getElementById('history-toggle-btn');
   const historyCountEl = document.getElementById('history-count');
   const historyPanel = document.getElementById('history-panel');
   const historyListEl = document.getElementById('history-list');
   const historyClearBtn = document.getElementById('history-clear-btn');
+  const historyStorageLabel = document.getElementById('history-storage-label');
 
-  function loadEnquiries() {
+  function loadLocalEnquiries() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
@@ -620,7 +697,7 @@
     }
   }
 
-  function saveEnquiries(list) {
+  function saveLocalEnquiries(list) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch (_err) {
@@ -628,15 +705,37 @@
     }
   }
 
-  function renderEnquiryHistory() {
-    const list = loadEnquiries();
+  async function syncEnquiryHistory() {
     if (!historyToggleBtn || !historyCountEl || !historyListEl) return;
+    let list = loadLocalEnquiries();
+    let usingServerDb = false;
+
+    try {
+      const res = await fetch('./api/enquiries');
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.enquiries)) {
+          list = json.enquiries;
+          usingServerDb = true;
+          saveLocalEnquiries(list.slice(0, 15));
+        }
+      }
+    } catch (_err) {
+      usingServerDb = false;
+    }
+
+    if (historyStorageLabel) {
+      historyStorageLabel.textContent = usingServerDb
+        ? 'Stored in enquiries.json'
+        : 'Saved locally in browser';
+    }
+
     historyToggleBtn.hidden = list.length === 0;
     historyCountEl.textContent = String(list.length);
     if (list.length === 0 && historyPanel) historyPanel.hidden = true;
 
     historyListEl.innerHTML = '';
-    list.slice(0, 5).forEach((item) => {
+    list.slice(0, 10).forEach((item) => {
       const row = document.createElement('div');
       row.className = 'history-item';
 
@@ -649,7 +748,7 @@
 
       const date = document.createElement('span');
       date.className = 'history-date';
-      date.textContent = item.date;
+      date.textContent = item.date || '';
 
       top.append(ref, date);
 
@@ -657,11 +756,15 @@
       svc.className = 'history-service';
       svc.textContent = `${item.service} · ${item.timeline}`;
 
+      const contactLine = document.createElement('div');
+      contactLine.className = 'history-msg';
+      contactLine.textContent = `${item.name} (${item.email})${item.company ? ` · ${item.company}` : ''}`;
+
       const msg = document.createElement('div');
       msg.className = 'history-msg';
-      msg.textContent = `${item.name} — ${item.details.slice(0, 90)}${item.details.length > 90 ? '…' : ''}`;
+      msg.textContent = `${item.details.slice(0, 110)}${item.details.length > 110 ? '…' : ''}`;
 
-      row.append(top, svc, msg);
+      row.append(top, svc, contactLine, msg);
       historyListEl.appendChild(row);
     });
   }
@@ -672,13 +775,18 @@
     historyToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
-  historyClearBtn?.addEventListener('click', () => {
-    saveEnquiries([]);
-    renderEnquiryHistory();
-    showToast('Cleared demo enquiry history');
+  historyClearBtn?.addEventListener('click', async () => {
+    try {
+      await fetch('./api/enquiries', { method: 'DELETE' });
+    } catch (_err) {
+      /* Ignore if static host */
+    }
+    saveLocalEnquiries([]);
+    await syncEnquiryHistory();
+    showToast('Cleared enquiry database');
   });
 
-  renderEnquiryHistory();
+  syncEnquiryHistory();
 
   function setFieldError(inputId, errId, msg) {
     const input = document.getElementById(inputId);
@@ -748,6 +856,18 @@
     if (submitBtn) submitBtn.disabled = true;
     if (submitBtnLabel) submitBtnLabel.textContent = sheetUrl ? 'Saving to Sheet…' : 'Saving…';
 
+    let savedToServerDb = false;
+    try {
+      const dbRes = await fetch('./api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record),
+      });
+      if (dbRes.ok) savedToServerDb = true;
+    } catch (_err) {
+      savedToServerDb = false;
+    }
+
     let syncedToSheet = false;
     if (sheetUrl) {
       try {
@@ -764,20 +884,19 @@
       }
     }
 
-    const existing = loadEnquiries();
-    saveEnquiries([record, ...existing].slice(0, 15));
-    renderEnquiryHistory();
+    const existing = loadLocalEnquiries();
+    saveLocalEnquiries([record, ...existing].slice(0, 15));
+    await syncEnquiryHistory();
 
     if (submitBtn) submitBtn.disabled = false;
     if (submitBtnLabel) submitBtnLabel.textContent = 'Send Your Enquiry';
 
-    const statusLine = syncedToSheet
-      ? 'saved to your Google Sheet and backed up locally.'
-      : sheetUrl
-        ? 'backed up locally (could not reach the Google Sheet URL right now).'
-        : 'saved locally in this demo. Add your Google Apps Script URL in data.js to sync to Google Sheets.';
+    const statusParts = [];
+    if (savedToServerDb) statusParts.push('saved to the local database');
+    if (syncedToSheet) statusParts.push('synced to Google Sheets');
+    if (!statusParts.length) statusParts.push('saved in browser storage');
 
-    document.getElementById('success-message').textContent = `Thanks, ${name}! Your ${service} enquiry (${selectedTimeline}) has been ${statusLine}`;
+    document.getElementById('success-message').textContent = `Thanks, ${name}! Your ${service} enquiry (${selectedTimeline}) has been ${statusParts.join(' and ')}.`;
     document.getElementById('success-ref-id').textContent = refId;
     document.getElementById('success-service').textContent = service;
 

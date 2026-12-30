@@ -4,11 +4,16 @@ An interactive, self-contained website working model built from `design pettai.h
 
 ## Files
 
-- [index.html](./index.html) — Semantic HTML5 layout and accessible modals
+- [index.html](./index.html) — Home page (Hero, Metrics, Studio Page Previews, CTA Banner, Testimonials)
+- [about.html](./about.html) — About page (Studio, Mission, Vision, Story Modal, 4-Stage Process, Why Choose Us)
+- [services.html](./services.html) — Services page (6 Interactive Services + Detail Modal, Process, FAQ)
+- [portfolio.html](./portfolio.html) — Portfolio page (Filterable Grid + Case Study Modal with keyboard navigation)
+- [contact.html](./contact.html) — Contact page (Validated Enquiry Form synced to Google Sheets, Local Backup History, Copy Email, FAQ)
 - [styles.css](./styles.css) — Full dark/violet/lime design token system and responsive layouts
-- [data.js](./data.js) — Structured content for services, case studies, process stages, and studio story
-- [app.js](./app.js) — Interactive filters, modals, accordions, scroll-spy, counters, and validated demo enquiry form (`localStorage`)
-- `assets/` — Local studio artwork, project mockups, and client portraits
+- [data.js](./data.js) — Structured content for services, case studies, process stages, studio story, and Google Sheet URL
+- [app.js](./app.js) — Interactive filters, modals, accordions, active-page nav highlighting, cross-page query pre-fill, counters, and enquiry form logic
+- [google-apps-script.gs](./google-apps-script.gs) — Ready-to-deploy Apps Script Web App for Google Sheets
+- `assets/` — Custom Design Pettai SVG logo, studio artwork, project mockups, and avatar graphics
 
 ## Interactive Features
 
