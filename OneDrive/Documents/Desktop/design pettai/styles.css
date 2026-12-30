@@ -235,6 +235,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .container {
     padding-left: var(--gutter-xl);
     padding-right: var(--gutter-xl);
@@ -377,25 +378,29 @@ ul, ol {
 .hero-ribbon-stage {
   position: relative;
   z-index: 2;
-  width: 118%;
-  margin-left: -9%;
-  padding: 12px 0;
-  perspective: 1400px;
+  width: 120vw;
+  margin-left: -10vw;
+  padding: 18px 0;
+  perspective: 1200px;
   transform-style: preserve-3d;
-  transform: rotate(-7.5deg) rotateX(6deg);
+  transform: rotate(-6.2deg) rotateX(6deg);
   transition: transform 280ms var(--ease-out);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 .hero-ribbon-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   width: max-content;
   will-change: transform;
-  animation: ribbon-scroll 22s linear infinite;
+  animation: ribbon-scroll 26s linear infinite;
 }
 
-.hero-ribbon-stage:hover .hero-ribbon-track {
+.hero-ribbon-stage:hover .hero-ribbon-track,
+.hero-ribbon-stage:focus-within .hero-ribbon-track {
   animation-play-state: paused;
 }
 
@@ -410,24 +415,25 @@ ul, ol {
 
 .hero-ribbon-card {
   position: relative;
-  width: 210px;
+  flex: 0 0 auto;
+  width: clamp(190px, 16vw, 268px);
   aspect-ratio: 16 / 10;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: var(--surface-container);
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52);
-  flex-shrink: 0;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.56);
   transform: translateZ(0);
   transition: transform 280ms var(--ease-card),
               border-color 200ms var(--ease-out),
               box-shadow 280ms var(--ease-card);
 }
 
-.hero-ribbon-card:hover {
-  transform: translateY(-8px) scale(1.06) translateZ(36px);
+.hero-ribbon-card:hover,
+.hero-ribbon-card:focus-visible {
+  transform: translate3d(0, -10px, 42px) scale(1.08);
   border-color: var(--lime-brand);
-  box-shadow: 0 26px 56px rgba(125, 57, 235, 0.32);
+  box-shadow: 0 28px 60px rgba(125, 57, 235, 0.36), 0 0 0 1px var(--lime-brand);
   z-index: 4;
 }
 
@@ -663,12 +669,13 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .hero--showcase {
     padding: 36px 0 54px;
     gap: 44px;
   }
   .hero-ribbon-card {
-    width: 268px;
+    width: clamp(220px, 16vw, 268px);
   }
 }
 
@@ -1284,6 +1291,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .preview-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1391,6 +1399,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .stats-grid {
     display: flex;
     align-items: center;
@@ -1873,6 +1882,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .cta-copy {
     padding: 48px;
   }
@@ -2464,6 +2474,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .testimonials-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -2840,6 +2851,7 @@ ul, ol {
 .cta-banner:hover .cta-collage-card--front {
   transform: rotate(0deg) translateY(-6px);
 }
+@media (min-width: 768px) {
   .enquiry-card {
     padding: 36px;
   }

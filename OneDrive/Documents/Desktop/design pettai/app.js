@@ -606,12 +606,12 @@
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
       const rotX = 10 - ny * 7;
       const rotY = nx * 8;
-      heroRibbonStage.style.transform = `rotate(-7.5deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      heroRibbonStage.style.transform = `rotate(-6.2deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       if (kineticTop) kineticTop.style.transform = `translate3d(${(nx * 24).toFixed(1)}px, 0, 0)`;
       if (kineticBottom) kineticBottom.style.transform = `translate3d(${(-nx * 24).toFixed(1)}px, 0, 0)`;
     });
     heroSection.addEventListener('pointerleave', () => {
-      heroRibbonStage.style.transform = 'rotate(-7.5deg) rotateX(6deg) rotateY(0deg)';
+      heroRibbonStage.style.transform = 'rotate(-6.2deg) rotateX(6deg) rotateY(0deg)';
       if (kineticTop) kineticTop.style.transform = '';
       if (kineticBottom) kineticBottom.style.transform = '';
     });
