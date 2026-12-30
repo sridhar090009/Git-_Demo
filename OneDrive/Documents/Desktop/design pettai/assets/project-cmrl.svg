@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="cmrl-screen" x2="0" y2="1">
+      <stop stop-color="#202033"/>
+      <stop offset="1" stop-color="#101018"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="#0b0b11"/>
+  <circle cx="750" cy="120" r="220" fill="#7d39eb" opacity=".12"/>
+  <rect x="72" y="58" width="816" height="484" rx="22" fill="url(#cmrl-screen)" stroke="#39394e" stroke-width="2"/>
+  <rect x="72" y="58" width="166" height="484" rx="22" fill="#14141f"/>
+  <rect x="218" y="58" width="20" height="484" fill="#14141f"/>
+  <rect x="98" y="91" width="34" height="34" rx="10" fill="#c6ff33"/>
+  <path d="M108 116V100h14v16" fill="none" stroke="#101018" stroke-width="3"/>
+  <text x="146" y="114" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">CMRL RECON</text>
+  <text x="100" y="174" fill="#c6ff33" font-family="Arial,sans-serif" font-size="13">OVERVIEW</text>
+  <text x="100" y="216" fill="#a1a1b5" font-family="Arial,sans-serif" font-size="13">Transactions</text>
+  <text x="100" y="254" fill="#a1a1b5" font-family="Arial,sans-serif" font-size="13">Partners</text>
+  <text x="100" y="292" fill="#a1a1b5" font-family="Arial,sans-serif" font-size="13">Reports</text>
+  <text x="272" y="108" fill="#fff" font-family="Arial,sans-serif" font-size="23" font-weight="700">Ticket Reconciliation</text>
+  <text x="272" y="134" fill="#a1a1b5" font-family="Arial,sans-serif" font-size="13">Partner settlement overview · Today</text>
+  <g font-family="Arial,sans-serif">
+    <rect x="272" y="160" width="176" height="90" rx="12" fill="#191925" stroke="#303044"/>
+    <text x="290" y="190" fill="#a1a1b5" font-size="12">TOTAL TICKETS</text>
+    <text x="290" y="226" fill="#fff" font-size="25" font-weight="700">48,290</text>
+    <rect x="462" y="160" width="176" height="90" rx="12" fill="#191925" stroke="#303044"/>
+    <text x="480" y="190" fill="#a1a1b5" font-size="12">RECONCILED</text>
+    <text x="480" y="226" fill="#c6ff33" font-size="25" font-weight="700">98.6%</text>
+    <rect x="652" y="160" width="204" height="90" rx="12" fill="#191925" stroke="#303044"/>
+    <text x="670" y="190" fill="#a1a1b5" font-size="12">PENDING REVIEW</text>
+    <text x="670" y="226" fill="#fff" font-size="25" font-weight="700">124</text>
+    <rect x="272" y="270" width="584" height="222" rx="12" fill="#15151f" stroke="#303044"/>
+    <text x="292" y="302" fill="#fff" font-size="15" font-weight="700">Partner Settlements</text>
+    <text x="292" y="342" fill="#a1a1b5" font-size="12">PARTNER</text>
+    <text x="540" y="342" fill="#a1a1b5" font-size="12">TICKETS</text>
+    <text x="664" y="342" fill="#a1a1b5" font-size="12">AMOUNT</text>
+    <text x="782" y="342" fill="#a1a1b5" font-size="12">STATUS</text>
+    <path d="M292 354H836M292 398H836M292 442H836" stroke="#303044"/>
+    <text x="292" y="382" fill="#fff" font-size="13">PayTM</text>
+    <text x="540" y="382" fill="#fff" font-size="13">18,420</text>
+    <text x="664" y="382" fill="#fff" font-size="13">₹2.4L</text>
+    <text x="782" y="382" fill="#c6ff33" font-size="12">Matched</text>
+    <text x="292" y="426" fill="#fff" font-size="13">NammaYatri</text>
+    <text x="540" y="426" fill="#fff" font-size="13">12,804</text>
+    <text x="664" y="426" fill="#fff" font-size="13">₹1.8L</text>
+    <text x="782" y="426" fill="#c6ff33" font-size="12">Matched</text>
+    <text x="292" y="470" fill="#fff" font-size="13">RedBus</text>
+    <text x="540" y="470" fill="#fff" font-size="13">9,612</text>
+    <text x="664" y="470" fill="#fff" font-size="13">₹1.2L</text>
+    <text x="782" y="470" fill="#e9b949" font-size="12">Review</text>
+  </g>
+</svg>
