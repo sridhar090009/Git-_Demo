@@ -333,6 +333,248 @@
     storyCtaBtn.addEventListener('click', () => closeModal());
   }
 
+  /* ---------------- Interactive Koi Pond Hero Canvas ---------------- */
+  const koiCanvas = document.getElementById('hero-koi-canvas');
+  if (koiCanvas && heroSection) {
+    const ctx = koiCanvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pointer = { x: -9999, y: -9999, active: false };
+    const ripples = [];
+
+    const KOI_PALETTES = [
+      { body: '#FF6B4A', accent: '#FFF6EE', fin: 'rgba(255, 160, 120, 0.5)' },
+      { body: '#F4F5FA', accent: '#FF5733', fin: 'rgba(255, 255, 255, 0.45)' },
+      { body: '#C6FF33', accent: '#0A0A0E', fin: 'rgba(198, 255, 51, 0.42)' },
+      { body: '#9D66FF', accent: '#F4F5FA', fin: 'rgba(157, 102, 255, 0.48)' },
+      { body: '#FF8A3D', accent: '#12131C', fin: 'rgba(255, 180, 110, 0.45)' },
+      { body: '#F8FAFC', accent: '#C6FF33', fin: 'rgba(248, 250, 252, 0.4)' },
+      { body: '#FF5E5B', accent: '#FFFFFF', fin: 'rgba(255, 130, 120, 0.46)' },
+    ];
+
+    const lilyPads = Array.from({ length: 6 }, (_, i) => ({
+      xPct: (i + 0.5) / 6 + (Math.random() - 0.5) * 0.08,
+      yPct: 0.22 + (i % 3) * 0.26 + (Math.random() - 0.5) * 0.08,
+      r: 22 + (i % 3) * 11,
+      rot: i * 1.1,
+      drift: 0.2 + i * 0.07,
+    }));
+
+    const kois = KOI_PALETTES.map((palette, i) => ({
+      x: 120 + i * 140,
+      y: 120 + (i % 3) * 140,
+      angle: i * 0.9,
+      speed: 1.05 + (i % 3) * 0.24,
+      baseSpeed: 1.05 + (i % 3) * 0.24,
+      size: 13 + (i % 3) * 3.5,
+      phase: i * 1.4,
+      turnNoise: Math.random() * 100,
+      palette,
+    }));
+
+    function resizeCanvas() {
+      const rect = heroSection.getBoundingClientRect();
+      width = Math.max(320, rect.width);
+      height = Math.max(320, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      koiCanvas.width = width * dpr;
+      koiCanvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function addRipple(x, y, maxR = 85, alpha = 0.35) {
+      ripples.push({ x, y, r: 6, maxR, alpha });
+      if (ripples.length > 26) ripples.shift();
+    }
+
+    let lastRippleAt = 0;
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+      const now = performance.now();
+      if (now - lastRippleAt > 140) {
+        addRipple(pointer.x, pointer.y, 58, 0.22);
+        lastRippleAt = now;
+      }
+    });
+
+    heroSection.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
+
+    heroSection.addEventListener('click', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      addRipple(cx, cy, 130, 0.45);
+      kois.forEach((k) => {
+        const dx = k.x - cx;
+        const dy = k.y - cy;
+        if (Math.hypot(dx, dy) < 180) {
+          k.speed = k.baseSpeed * 2.1;
+          k.angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.5;
+        }
+      });
+    });
+
+    function drawKoi(k, t) {
+      ctx.save();
+      ctx.translate(k.x, k.y);
+      ctx.rotate(k.angle);
+
+      const s = k.size;
+      const wag = Math.sin(t * 0.0055 * (k.speed / k.baseSpeed) + k.phase);
+
+      // Soft underwater shadow
+      ctx.save();
+      ctx.translate(4, 9);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, s * 1.45, s * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Pectoral fins
+      ctx.fillStyle = k.palette.fin;
+      ctx.beginPath();
+      ctx.ellipse(s * 0.2, -s * 0.42, s * 0.48, s * 0.2, -0.55 + wag * 0.15, 0, Math.PI * 2);
+      ctx.ellipse(s * 0.2, s * 0.42, s * 0.48, s * 0.2, 0.55 - wag * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tail fin
+      ctx.beginPath();
+      ctx.moveTo(-s * 1.15, wag * s * 0.18);
+      ctx.quadraticCurveTo(-s * 1.85, -s * 0.55 + wag * s * 0.45, -s * 2.05, wag * s * 0.35);
+      ctx.quadraticCurveTo(-s * 1.75, s * 0.55 + wag * s * 0.45, -s * 1.15, wag * s * 0.18);
+      ctx.fillStyle = k.palette.fin;
+      ctx.fill();
+
+      // Segmented flowing spine body
+      const segments = [
+        { x: s * 0.85, y: 0, r: s * 0.36 },
+        { x: s * 0.42, y: wag * s * 0.04, r: s * 0.46 },
+        { x: 0, y: wag * s * 0.09, r: s * 0.42 },
+        { x: -s * 0.45, y: wag * s * 0.15, r: s * 0.31 },
+        { x: -s * 0.88, y: wag * s * 0.22, r: s * 0.19 },
+      ];
+
+      ctx.fillStyle = k.palette.body;
+      segments.forEach((seg) => {
+        ctx.beginPath();
+        ctx.arc(seg.x, seg.y, seg.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Signature koi spot pattern
+      ctx.fillStyle = k.palette.accent;
+      ctx.beginPath();
+      ctx.ellipse(s * 0.35, wag * s * 0.04, s * 0.28, s * 0.22, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(-s * 0.3, wag * s * 0.12, s * 0.2, s * 0.14, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawFrame(t) {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle drifting caustics
+      const causticX = width * 0.5 + Math.sin(t * 0.0004) * 90;
+      const causticY = height * 0.42 + Math.cos(t * 0.0003) * 50;
+      const grad = ctx.createRadialGradient(causticX, causticY, 20, causticX, causticY, width * 0.55);
+      grad.addColorStop(0, 'rgba(125, 57, 235, 0.12)');
+      grad.addColorStop(0.5, 'rgba(20, 184, 166, 0.05)');
+      grad.addColorStop(1, 'rgba(7, 8, 14, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Lily pads
+      lilyPads.forEach((pad) => {
+        const px = pad.xPct * width + Math.sin(t * 0.0004 + pad.drift) * 10;
+        const py = pad.yPct * height + Math.cos(t * 0.00035 + pad.drift) * 8;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(pad.rot + Math.sin(t * 0.00025) * 0.08);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, pad.r, 0.22, Math.PI * 2 - 0.22);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(22, 101, 52, 0.22)';
+        ctx.strokeStyle = 'rgba(198, 255, 51, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Expanding water ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 1.35;
+        rp.alpha *= 0.968;
+        if (rp.r >= rp.maxR || rp.alpha <= 0.015) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(198, 255, 51, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+
+      // Update & draw koi
+      kois.forEach((k) => {
+        k.speed += (k.baseSpeed - k.speed) * 0.03;
+        k.turnNoise += 0.012;
+        let desiredTurn = Math.sin(k.turnNoise) * 0.022;
+
+        if (pointer.active) {
+          const dx = pointer.x - k.x;
+          const dy = pointer.y - k.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 45 && dist < 290) {
+            const targetAngle = Math.atan2(dy, dx);
+            let diff = targetAngle - k.angle;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            desiredTurn += diff * 0.025;
+          }
+        }
+
+        k.angle += desiredTurn;
+        k.x += Math.cos(k.angle) * k.speed;
+        k.y += Math.sin(k.angle) * k.speed;
+
+        const pad = 65;
+        if (k.x < -pad) k.x = width + pad;
+        if (k.x > width + pad) k.x = -pad;
+        if (k.y < -pad) k.y = height + pad;
+        if (k.y > height + pad) k.y = -pad;
+
+        drawKoi(k, t);
+      });
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    if (prefersReducedMotion) {
+      drawFrame(0);
+    } else {
+      const loop = (t) => {
+        drawFrame(t);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+
   /* ---------------- 3D Hero Project Ribbon (Home) ---------------- */
   const heroRibbonTrack = document.getElementById('hero-ribbon-track');
   const heroRibbonStage = document.getElementById('hero-ribbon-stage');

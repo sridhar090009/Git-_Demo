@@ -58,10 +58,10 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section: 3D Project Ribbon + Kinetic Typography -->
+    <!-- Hero Section: Interactive Koi Pond + 3D Project Ribbon + Kinetic Typography -->
     <section id="home" class="hero hero--showcase">
-      <div class="hero-glow-v" aria-hidden="true"></div>
-      <div class="hero-glow-l" aria-hidden="true"></div>
+      <canvas id="hero-koi-canvas" class="hero-koi-canvas" aria-hidden="true"></canvas>
+      <div class="hero-water-vignette" aria-hidden="true"></div>
 
       <!-- 3D Perspective Diagonal Ribbon of work.zip Projects -->
       <div id="hero-ribbon-stage" class="hero-ribbon-stage" aria-label="Featured work showcase">
@@ -179,8 +179,12 @@
             </a>
           </div>
 
-          <div class="cta-visual">
-            <img src="./assets/hero-sculpture.svg" alt="Abstract obsidian black, electric violet and neon lime 3D metallic sculpture" />
+          <div class="cta-visual cta-visual--collage" aria-hidden="true">
+            <div class="cta-collage-stack">
+              <img class="cta-collage-card cta-collage-card--back" src="./work-media/AquaSat/hero.jpg" alt="" />
+              <img class="cta-collage-card cta-collage-card--mid" src="./work-media/Yaary-auto/hero.jpg" alt="" />
+              <img class="cta-collage-card cta-collage-card--front" src="./work-media/recon/hero.jpg" alt="" />
+            </div>
           </div>
         </div>
       </div>
