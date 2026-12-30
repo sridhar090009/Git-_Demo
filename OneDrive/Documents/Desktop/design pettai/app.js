@@ -596,6 +596,9 @@
       .join('');
   }
 
+  const kineticTop = document.querySelector('.kinetic-line--top');
+  const kineticBottom = document.querySelector('.kinetic-line--bottom');
+
   if (heroSection && heroRibbonStage && !prefersReducedMotion) {
     heroSection.addEventListener('pointermove', (e) => {
       const rect = heroSection.getBoundingClientRect();
@@ -604,10 +607,24 @@
       const rotX = 10 - ny * 7;
       const rotY = nx * 8;
       heroRibbonStage.style.transform = `rotate(-5.5deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      if (kineticTop) kineticTop.style.transform = `translate3d(${(nx * 24).toFixed(1)}px, 0, 0)`;
+      if (kineticBottom) kineticBottom.style.transform = `translate3d(${(-nx * 24).toFixed(1)}px, 0, 0)`;
     });
     heroSection.addEventListener('pointerleave', () => {
       heroRibbonStage.style.transform = 'rotate(-5.5deg) rotateX(10deg) rotateY(0deg)';
+      if (kineticTop) kineticTop.style.transform = '';
+      if (kineticBottom) kineticBottom.style.transform = '';
     });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        const sy = Math.min(window.scrollY, 500);
+        if (kineticTop) kineticTop.style.transform = `translate3d(${(sy * 0.14).toFixed(1)}px, 0, 0)`;
+        if (kineticBottom) kineticBottom.style.transform = `translate3d(${(-sy * 0.14).toFixed(1)}px, 0, 0)`;
+      },
+      { passive: true }
+    );
   }
 
   /* ---------------- Render Services & Service Modal ---------------- */
