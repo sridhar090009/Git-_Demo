@@ -82,7 +82,7 @@
     '': 'home',
     'index.html': 'home',
     'about.html': 'about',
-    'services.html': 'services',
+    'services.html': 'process',
     'portfolio.html': 'portfolio',
     'contact.html': 'contact',
   };
